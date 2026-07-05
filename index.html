@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Белое Руно — Ателье авторских изделий</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="nav-brand">Белое Руно</div>
+        <div class="nav-links">
+            <a href="#legend">Легенда</a>
+            <a href="#services">Услуги</a>
+            <a href="#terms">Условия</a>
+            <a href="#payment">Реквизиты</a>
+            <a href="#contacts">Контакты</a>
+        </div>
+        <div class="nav-toggle" onclick="toggleMenu()">☰</div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Белое Руно</h1>
+            <p class="hero-subtitle">Ателье авторских изделий</p>
+            <p class="hero-tagline">Вещь, созданная с чистыми помыслами, впитывает частичку души мастера</p>
+            <a href="#legend" class="hero-btn">Познакомиться с легендой</a>
+        </div>
+        <div class="hero-scroll">↓</div>
+    </section>
+
+    <!-- Легенда -->
+    <section id="legend" class="section legend-section">
+        <div class="container">
+            <h2 class="section-title">Легенда бренда «Белое Руно»</h2>
+            <div class="legend-text">
+                <p class="legend-opening">Для всех дорог есть указатели, и только твоя душа выбирает свой путь.</p>
+
+                <p>В давние времена существовало небольшое поселение, жители которого верили, что тело лечат травы, а душу — творческий процесс. Они понимали: вещь, созданная с чистыми помыслами, впитывает частичку души мастера. Такая вещь сама находила своего владельца, чтобы нести ему пользу, радовать глаз и исцелять душу, становясь не только способом самовыражения, но и настоящим оберегом. И каждую из них украшал символ Белого Руна — образ чистой души, свободной от рамок, несущей лишь позитивный замысел.</p>
+
+                <p>Потомки тех мастеров живут среди нас. Мир позабыл ту легенду, погрузившись в шум конвейеров. Мода стала диктовать, как надо, а личность — прятаться под пёстрыми обложками. И только плоды Мастера остались неизменными — это искусство.</p>
+
+                <p>Каждый Мастер вкладывает частичку души в своё творенье, будь то живопись, музыка, фарфоровая ваза... И мне больно видеть, когда люди следуют за громким именем, забывая вслушаться в сам замысел. Белое Руно — не имя и не бренд. Это напоминание о твоей уникальности. Это призыв не бояться развивать себя и свой творческий потенциал. Ведь если ты чего-то по-настоящему хочешь — делай это сейчас. И пусть моё изделие — будь то шоппер с твоим эскизом или стол для уютных вечеров за игрой — вдохновит тебя на новые свершения.</p>
+
+                <p class="legend-closing">Ты здесь не случайно. Осталось только прикоснуться к легенде — и обрести исцеление для своей души. Без рамок. Без ограничений. Только творческий прорыв.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services" class="section services-section">
+        <div class="container">
+            <h2 class="section-title">Наши услуги</h2>
+            <div class="services-grid" id="services-grid">
+                <!-- Загружается из config.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Условия -->
+    <section id="terms" class="section terms-section">
+        <div class="container">
+            <h2 class="section-title">Условия работы</h2>
+            <div class="terms-grid">
+                <div class="term-card">
+                    <div class="term-icon">⏱</div>
+                    <h3>Сроки</h3>
+                    <div id="terms-timing"></div>
+                </div>
+                <div class="term-card">
+                    <div class="term-icon">💰</div>
+                    <h3>Оплата</h3>
+                    <div id="terms-prepayment"></div>
+                </div>
+                <div class="term-card">
+                    <div class="term-icon">🚚</div>
+                    <h3>Доставка</h3>
+                    <div id="terms-delivery"></div>
+                </div>
+                <div class="term-card">
+                    <div class="term-icon">↩️</div>
+                    <h3>Возврат</h3>
+                    <div id="terms-return"></div>
+                </div>
+                <div class="term-card full-width">
+                    <div class="term-icon">🧺</div>
+                    <h3>Уход за изделиями</h3>
+                    <div id="terms-care"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Реквизиты -->
+    <section id="payment" class="section payment-section">
+        <div class="container">
+            <h2 class="section-title">Реквизиты для оплаты</h2>
+            <div class="payment-grid">
+                <div class="payment-card" id="card-block" style="display:none;">
+                    <h3>💳 Банковская карта</h3>
+                    <div class="payment-field">
+                        <span class="label">Номер:</span>
+                        <span class="value" id="card-number"></span>
+                        <button class="copy-btn" onclick="copyToClipboard('card-number')">📋</button>
+                    </div>
+                    <div class="payment-field">
+                        <span class="label">Получатель:</span>
+                        <span class="value" id="card-holder"></span>
+                    </div>
+                    <div class="payment-field">
+                        <span class="label">Банк:</span>
+                        <span class="value" id="card-bank"></span>
+                    </div>
+                </div>
+
+                <div class="payment-card" id="yoomoney-block" style="display:none;">
+                    <h3>💰 ЮMoney</h3>
+                    <div class="payment-field">
+                        <span class="label">Кошелёк:</span>
+                        <span class="value" id="yoomoney-wallet"></span>
+                        <button class="copy-btn" onclick="copyToClipboard('yoomoney-wallet')">📋</button>
+                    </div>
+                </div>
+
+                <div class="payment-card" id="sbp-block" style="display:none;">
+                    <h3>⚡ СБП</h3>
+                    <div class="payment-field">
+                        <span class="label">Телефон:</span>
+                        <span class="value" id="sbp-phone"></span>
+                        <button class="copy-btn" onclick="copyToClipboard('sbp-phone')">📋</button>
+                    </div>
+                    <div class="payment-field">
+                        <span class="label">Банк:</span>
+                        <span class="value" id="sbp-bank"></span>
+                    </div>
+                </div>
+
+                <div class="payment-card" id="ip-block">
+                    <h3>🏛 Реквизиты ИП</h3>
+                    <div class="payment-field">
+                        <span class="label">Название:</span>
+                        <span class="value" id="ip-name"></span>
+                    </div>
+                    <div class="payment-field">
+                        <span class="label">ИНН:</span>
+                        <span class="value" id="ip-inn"></span>
+                        <button class="copy-btn" onclick="copyToClipboard('ip-inn')">📋</button>
+                    </div>
+                    <div class="payment-field">
+                        <span class="label">ОГРНИП:</span>
+                        <span class="value" id="ip-ogrnip"></span>
+                        <button class="copy-btn" onclick="copyToClipboard('ip-ogrnip')">📋</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section id="reviews" class="section reviews-section">
+        <div class="container">
+            <h2 class="section-title">Отзывы клиентов</h2>
+            <div class="reviews-slider" id="reviews-slider">
+                <!-- Загружается из config.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts" class="section contacts-section">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            <div class="contacts-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Телефон</h3>
+                    <a href="tel:+79154547457" id="contact-phone">+7 (915) 454-74-57</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Email</h3>
+                    <a href="mailto:kinotvorec@gmail.com" id="contact-email">kinotvorec@gmail.com</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Адрес</h3>
+                    <p id="contact-address">г. Торопец, ул. Калинина, д. 46</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">💬</div>
+                    <h3>Telegram</h3>
+                    <a href="https://t.me/kinotvorec" target="_blank" id="contact-telegram">@kinotvorec</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Белое Руно. Все права защищены.</p>
+            <p class="footer-tagline">Без рамок. Без ограничений. Только творческий прорыв.</p>
+        </div>
+    </footer>
+
+    <!-- Кнопка наверх -->
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">↑</button>
+
+    <!-- Скрипты -->
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
